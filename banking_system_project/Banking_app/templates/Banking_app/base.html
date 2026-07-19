@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+
+/* Professional Banking Navbar */
+
+.custom-navbar{
+    background:linear-gradient(90deg,#0F172A,#1E293B);
+    padding:14px 25px;
+    box-shadow:0 6px 18px rgba(0,0,0,.15);
+}
+
+/* Logo */
+
+.custom-navbar .navbar-brand{
+    color: #4e3c5f !important;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Menu */
+
+.custom-navbar .nav-link{
+    color:#D1D5DB !important;
+    font-size:17px;
+    font-weight:500;
+    margin:0 8px;
+    transition:.3s;
+}
+
+/* Hover */
+
+.custom-navbar .nav-link:hover{
+    color:#38BDF8 !important;
+}
+
+/* Active */
+
+.custom-navbar .nav-link.active{
+    color:#FBBF24 !important;
+}
+
+.alert-success{
+    background:#D1FAE5;
+    color:#065F46;
+    border:1px solid #10B981;
+    border-radius:10px;
+    font-weight:600;
+}
+
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/chatbot.css' %}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg custom-navbar">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'banking:dashboard' %}">
+            🏦  Banking Portal
+        </a>
+
+        <button class="navbar-toggler"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto">
+
+                {% comment %} <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:dashboard' %}">
+                        Dashboard
+                    </a>
+                </li> {% endcomment %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:customer-list' %}">
+                        Customers
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:account-list' %}">
+                        Accounts
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:transaction-list' %}">
+                        Transactions
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:loan-list' %}">
+                        Loans
+                    </a>
+                </li>
+
+            </ul>
+
+            <ul class="navbar-nav ms-auto">
+
+                {% if user.is_authenticated %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:profile' %}">
+                        👤 Profile
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:password_change' %}">
+                        🔒 Password
+                    </a>
+                </li>
+
+                <li class="nav-item">
+    <form action="{% url 'banking:logout' %}" method="post" class="d-inline">
+        {% csrf_token %}
+        <button type="submit"
+                class="nav-link border-0 bg-transparent text-light">
+            ⏻ Logout
+        </button>
+    </form>
+</li>
+
+                {% else %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'banking:login' %}">
+                        Login
+                    </a>
+                </li>
+
+                   <a class="nav-link" href="{% url 'banking:password_change' %}">
+                      🔒 Password
+                   </a>    
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="container mt-4">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+
+<!-- Floating Chatbot -->
+
+<div id="chatbot-icon">
+🤖
+</div>
+
+<div id="chatbot-box">
+
+    <div class="chat-header">
+
+        Smart Banking AI
+
+    </div>
+
+    <div id="chat-body">
+
+        <div class="bot">
+
+            👋 Hello! Welcome to Banking Assistant.
+
+        </div>
+
+    </div>
+
+    <div class="chat-footer">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Ask anything...">
+
+        <button id="send-btn">
+
+               ➤
+
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{% static 'js/chatbot.js' %}"></script>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<h2>Account Details</h2>
+
+<hr>
+
+<p><strong>Account Number :</strong> {{ account.account_number }}</p>
+
+<p><strong>Customer :</strong>
+
+{{ account.customer.first_name }}
+{{ account.customer.last_name }}
+
+</p>
+
+<p><strong>Account Type :</strong>
+
+{{ account.account_type }}
+
+</p>
+
+<p><strong>Balance :</strong>
+
+₹ {{ account.balance }}
+
+</p>
+
+<p><strong>Status :</strong>
+
+{{ account.is_active }}
+
+</p>
+
+<hr>
+
+<h3>Recent Transactions</h3>
+
+<table border="1">
+
+<tr>
+
+<th>Date</th>
+
+<th>Type</th>
+
+<th>Amount</th>
+
+<th>Description</th>
+
+</tr>
+
+{% for transaction in transactions %}
+
+<tr>
+
+<td>{{ transaction.transaction_date }}</td>
+
+<td>{{ transaction.transaction_type }}</td>
+
+<td>₹ {{ transaction.amount }}</td>
+
+<td>{{ transaction.description }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4">No Transactions Found</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="{% url 'banking:account-list' %}">
+Back
+</a>
+
+<a href="{% url 'banking:deposit' %}" class="btn btn-success">
+    Deposit
+</a>
+
+<a href="{% url 'banking:withdraw' %}" class="btn btn-danger">
+    Withdraw
+</a>
+
+<a href="{% url 'banking:transfer' %}" class="btn btn-primary">
+    Transfer
+</a>
+
+<a href="{% url 'banking:account-statement' account.id %}"
+class="btn btn-info">
+
+Statement
+
+</a>
+
+{% endblock %}

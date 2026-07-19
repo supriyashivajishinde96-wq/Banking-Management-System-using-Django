@@ -1,0 +1,217 @@
+{% extends 'Banking_app/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#EEF2FF,#E0F2FE,#F8FAFC);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Center Login Box */
+
+.login-container{
+    min-height:85vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Card */
+
+.login-card{
+    width:430px;
+    background:#ffffff;
+    border:none;
+    border-radius:18px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+/* Bank Icon */
+
+.bank-icon{
+    font-size:60px;
+    text-align:center;
+    margin-bottom:10px;
+}
+
+/* Heading */
+
+.login-title{
+    text-align:center;
+    font-size:30px;
+    font-weight:700;
+    color:#1E293B;
+}
+
+.login-subtitle{
+    text-align:center;
+    color:#64748B;
+    margin-bottom:30px;
+    font-size:15px;
+}
+
+/* Labels */
+
+.form-label{
+    font-weight:600;
+    color:#334155;
+}
+
+/* Inputs */
+
+.form-control{
+    height:48px;
+    border-radius:10px;
+    border:1px solid #CBD5E1;
+}
+
+.form-control:focus{
+    border-color:#6366F1;
+    box-shadow:none;
+}
+
+/* Login Button */
+
+.btn-login{
+    width:100%;
+    height:48px;
+    border:none;
+    border-radius:10px;
+    background:#4F46E5;
+    color:white;
+    font-size:18px;
+    font-weight:600;
+}
+
+.btn-login:hover{
+    background:#4338CA;
+}
+
+/* Footer */
+
+.secure-text{
+    margin-top:20px;
+    text-align:center;
+    color:#64748B;
+    font-size:14px;
+}
+
+/* Forgot Password Link */
+
+.forgot-link{
+    text-decoration:none;
+    color:#4F46E5;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.forgot-link:hover{
+    color:#312E81;
+    text-decoration:underline;
+}
+.alert-success{
+    background:#DCFCE7;
+    color:#166534;
+    border-radius:10px;
+    border:1px solid #22C55E;
+    font-weight:600;
+}
+
+.alert-error,
+.alert-danger{
+    background:#FEE2E2;
+    color:#991B1B;
+    border-radius:10px;
+    border:1px solid #EF4444;
+    font-weight:600;
+}
+
+</style>
+
+<div class="login-container">
+
+<div class="login-card">
+
+<div class="bank-icon">
+🏦
+</div>
+
+<h2 class="login-title">
+Banking Management System
+</h2>
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="alert alert-{{ message.tags }} text-center">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+<p class="login-subtitle">
+Secure Login to Your Banking Account
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label class="form-label">
+Username
+</label>
+
+<input type="text"
+name="username"
+class="form-control"
+placeholder="Enter Username">
+
+</div>
+
+<div class="mb-4">
+
+<label class="form-label">
+Password
+</label>
+
+<input type="password"
+name="password"
+class="form-control"
+placeholder="Enter Password">
+
+</div>
+
+<a href="{% url 'banking:forgot_password' %}" class="forgot-link">
+    Forgot Password?
+</a>
+
+<button class="btn-login">
+
+🔐 Login
+
+</button>
+
+</form>
+
+<div class="secure-text">
+
+🔒 Your banking information is protected.
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

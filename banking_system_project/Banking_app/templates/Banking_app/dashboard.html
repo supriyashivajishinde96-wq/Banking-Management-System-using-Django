@@ -1,0 +1,127 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<style>
+/* Dashboard Heading */
+.dashboard-heading{
+    font-size:30px;
+    font-weight:700;
+    color:#2C3E50;
+    margin-bottom:35px;
+    letter-spacing:1px;
+}
+
+/* Cards */
+.dashboard-card{
+    border:none;
+    border-radius:20px;
+    height:180px;
+    color:white;
+    transition:0.4s;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.dashboard-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 35px rgba(0,0,0,.25);
+}
+
+/* Card Title */
+.dashboard-card h5{
+    font-size:24px;
+    font-weight:600;
+    margin-bottom:30px;
+}
+
+/* Card Number */
+.dashboard-card h2{
+    font-size:52px;
+    font-weight:700;
+}
+
+/* Unique Colors */
+
+.customer{
+    background:linear-gradient(135deg,#6C63FF,#5145CD);
+}
+
+.account{
+    background:linear-gradient(135deg,#00B894,#00997A);
+}
+
+.transaction{
+    background:linear-gradient(135deg,#FF6B6B,#EE5253);
+}
+
+.balance{
+    background:linear-gradient(135deg,#FF9F43,#F36820);
+}
+
+.card-link{
+    text-decoration:none;
+    color:white;
+    display:block;
+}
+
+.card-link:hover{
+    color:white;
+}
+
+.card-link .dashboard-card{
+    cursor:pointer;
+}
+
+</style>
+
+<h2 class="dashboard-heading">
+    Welcome back, Admin
+</h2>
+
+<div class="row">
+
+    <div class="col-lg-3 col-md-6 mb-4">
+    <a href="{% url 'banking:customer-list' %}" class="card-link">
+        <div class="card dashboard-card customer">
+            <div class="card-body">
+                <h5>👤 Customers</h5>
+                <h2>{{ customer_count }}</h2>
+            </div>
+        </div>
+    </a>
+</div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+    <a href="{% url 'banking:account-list' %}" class="card-link">
+        <div class="card dashboard-card account">
+            <div class="card-body">
+                <h5>🏦 Accounts</h5>
+                <h2>{{ account_count }}</h2>
+            </div>
+        </div>
+    </a>
+</div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+    <a href="{% url 'banking:transaction-list' %}" class="card-link">
+        <div class="card dashboard-card transaction">
+            <div class="card-body">
+                <h5>💳 Transactions</h5>
+                <h2>{{ transaction_count }}</h2>
+            </div>
+        </div>
+    </a>
+</div>
+
+    <div class="col-lg-3 col-md-6 mb-4">
+    <a href="{% url 'banking:account-list' %}" class="card-link">
+        <div class="card dashboard-card balance">
+            <div class="card-body">
+                <h5>💰 Total Balance</h5>
+                <h2>₹ {{ total_balance }}</h2>
+            </div>
+        </div>
+    </a>
+</div>
+
+{% endblock %}

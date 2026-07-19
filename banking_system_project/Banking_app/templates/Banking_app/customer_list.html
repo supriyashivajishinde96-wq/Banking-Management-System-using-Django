@@ -1,0 +1,275 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <h3>Customer Management</h3>
+
+            <a href="{% url 'banking:customer-add' %}"
+               class="btn btn-light">
+
+                + Add Customer
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- Search -->
+
+        <form method="GET" class="row mb-3">
+
+            <div class="col-md-10">
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ request.GET.search }}"
+                    class="form-control"
+                    placeholder="Search by Name, Email or Phone">
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button class="btn btn-primary w-100">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Table -->
+
+        <table class="table table-hover table-bordered">
+
+            <thead class="table-dark">
+
+            <tr>
+
+                <th>Photo</th>
+
+                <th>Name</th>
+
+                <th>Email</th>
+
+                <th>Phone</th>
+
+                <th>KYC</th>
+
+                <th>Created</th>
+
+                <th width="260">Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for customer in customers %}
+
+            <tr>
+
+                <td>
+
+                    {% if customer.photo %}
+
+                    <img src="{{ customer.photo.url }}"
+                         width="60"
+                         height="60"
+                         class="rounded-circle border">
+
+                    {% else %}
+
+                    <img src="https://via.placeholder.com/60"
+                         class="rounded-circle">
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {{ customer.first_name }}
+                    {{ customer.last_name }}
+
+                </td>
+
+                <td>
+
+                    {{ customer.email }}
+
+                </td>
+
+                <td>
+
+                    {{ customer.phone }}
+
+                </td>
+
+                <td>
+
+                    {% if customer.kyc_verified %}
+
+                    <span class="badge bg-success">
+
+                        Verified
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge bg-danger">
+
+                        Pending
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {{ customer.created_at|date:"d M Y" }}
+
+                </td>
+
+                <td>
+
+                    <a href="{% url 'banking:customer-profile' customer.pk %}"
+                       class="btn btn-info btn-sm">
+
+                        Profile
+
+                    </a>
+
+                    <a href="{% url 'banking:customer-edit' customer.pk %}"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a href="{% url 'banking:customer-delete' customer.pk %}"
+                       class="btn btn-danger btn-sm">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="7"
+                    class="text-center">
+
+                    No Customers Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <!-- Pagination -->
+
+        {% if is_paginated %}
+
+        <nav>
+
+            <ul class="pagination justify-content-center">
+
+                {% if page_obj.has_previous %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="?page={{ page_obj.previous_page_number }}&search={{ request.GET.search }}">
+
+                        Previous
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+                {% for num in paginator.page_range %}
+
+                    {% if page_obj.number == num %}
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+
+                                {{ num }}
+
+                            </span>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item">
+
+                            <a class="page-link"
+                               href="?page={{ num }}&search={{ request.GET.search }}">
+
+                                {{ num }}
+
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+
+                <li class="page-item">
+
+                    <a class="page-link"
+                       href="?page={{ page_obj.next_page_number }}&search={{ request.GET.search }}">
+
+                        Next
+
+                    </a>
+
+                </li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

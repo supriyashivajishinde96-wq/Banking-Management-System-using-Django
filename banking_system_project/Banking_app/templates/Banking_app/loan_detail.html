@@ -1,0 +1,111 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+Loan Details
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Customer</th>
+
+<td>{{ loan.customer }}</td>
+
+</tr>
+
+<tr>
+
+<th>Account Number</th>
+
+<td>{{ loan.account.account_number }}</td>
+
+</tr>
+
+<tr>
+
+<th>Loan Type</th>
+
+<td>{{ loan.loan_type }}</td>
+
+</tr>
+
+<tr>
+
+<th>Loan Amount</th>
+
+<td>₹ {{ loan.amount }}</td>
+
+</tr>
+
+<tr>
+
+<th>Interest Rate</th>
+
+<td>{{ loan.interest_rate }}%</td>
+
+</tr>
+
+<tr>
+
+<th>Duration</th>
+
+<td>{{ loan.duration }} Months</td>
+
+</tr>
+
+<tr>
+
+<th>Monthly EMI</th>
+
+<td>₹ {{ loan.emi }}</td>
+
+</tr>
+
+<tr>
+
+<th>Status</th>
+
+<td>{{ loan.status }}</td>
+
+</tr>
+
+<tr>
+
+<th>Applied Date</th>
+
+<td>{{ loan.created_at }}</td>
+
+</tr>
+
+</table>
+
+<a href="{% url 'banking:loan-edit' loan.pk %}" class="btn btn-warning">
+
+Edit
+
+</a>
+
+<a href="{% url 'banking:loan-list' %}" class="btn btn-primary">
+
+Back
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

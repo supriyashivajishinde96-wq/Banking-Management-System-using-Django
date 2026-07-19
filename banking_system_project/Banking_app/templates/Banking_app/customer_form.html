@@ -1,0 +1,158 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>
+                {% if object %}
+                    Update Customer
+                {% else %}
+                    Add New Customer
+                {% endif %}
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {% if form.errors %}
+
+                <div class="alert alert-danger">
+
+                    <strong>Please correct the following errors:</strong>
+
+                    {{ form.errors }}
+
+                </div>
+
+                {% endif %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>First Name</label>
+
+                        {{ form.first_name }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Last Name</label>
+
+                        {{ form.last_name }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Email</label>
+
+                        {{ form.email }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Phone</label>
+
+                        {{ form.phone }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Gender</label>
+
+                        {{ form.gender }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Date of Birth</label>
+
+                        {{ form.dob }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Aadhaar Number</label>
+
+                        {{ form.aadhaar_number }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>PAN Number</label>
+
+                        {{ form.pan_number }}
+
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+
+                        <label>Address</label>
+
+                        {{ form.address }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Customer Photo</label>
+
+                        {{ form.photo }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>KYC Verification</label>
+
+                        <br>
+
+                        {{ form.kyc_verified }}
+
+                        Verified
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <button class="btn btn-success">
+
+                    Save Customer
+
+                </button>
+
+                <a href="{% url 'banking:customer-list' %}"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

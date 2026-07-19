@@ -1,0 +1,117 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>
+                {% if object %}
+                    Update Account
+                {% else %}
+                    Create New Account
+                {% endif %}
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% if form.errors %}
+
+                <div class="alert alert-danger">
+
+                    <strong>Please correct the following errors:</strong>
+
+                    {{ form.errors }}
+
+                </div>
+
+                {% endif %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Customer
+                        </label>
+
+                        {{ form.customer }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Account Type
+                        </label>
+
+                        {{ form.account_type }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Opening Balance
+                        </label>
+
+                        {{ form.balance }}
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Account Status
+                        </label>
+
+                        <div class="form-check mt-2">
+
+                            {{ form.is_active }}
+
+                            <label class="form-check-label">
+
+                                Active Account
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    Save Account
+
+                </button>
+
+                <a href="{% url 'banking:account-list' %}"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

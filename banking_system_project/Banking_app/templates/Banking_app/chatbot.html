@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Banking Chatbot</title>
+</head>
+<body>
+
+<h2>Banking Assistant</h2>
+
+<div id="chat-box"
+     style="height:300px;border:1px solid #ccc;padding:10px;overflow-y:auto;">
+</div>
+
+<input type="text" id="message" placeholder="Ask something...">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+
+<script>
+
+const icon=document.getElementById("chat-icon");
+const box=document.getElementById("chat-box");
+const send=document.getElementById("send-btn");
+const input=document.getElementById("chat-input");
+const body=document.getElementById("chat-body");
+
+icon.onclick=function(){
+    if(box.style.display=="block"){
+        box.style.display="none";
+    }else{
+        box.style.display="block";
+    }
+}
+
+send.onclick=sendMessage;
+
+input.addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        sendMessage();
+    }
+});
+
+function sendMessage(){
+
+    let message=input.value.trim();
+
+    if(message=="") return;
+
+    body.innerHTML+=`
+    <div style="text-align:right;margin:10px;">
+        <span style="background:#0d6efd;color:white;padding:8px 12px;border-radius:10px;">
+            ${message}
+        </span>
+    </div>
+    `;
+
+    input.value="";
+
+    fetch("/chatbot/",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json",
+            "X-CSRFToken":"{{ csrf_token }}"
+        },
+
+        body:JSON.stringify({
+            message:message
+        })
+
+    })
+    .then(res=>res.json())
+    .then(data=>{
+
+        body.innerHTML+=`
+        <div style="margin:10px;">
+            <span style="background:#e9ecef;padding:8px 12px;border-radius:10px;">
+                ${data.reply}
+            </span>
+        </div>
+        `;
+
+        body.scrollTop=body.scrollHeight;
+
+    });
+
+}
+
+</script>
+</body>
+</html>

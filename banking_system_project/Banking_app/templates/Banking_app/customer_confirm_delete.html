@@ -1,0 +1,45 @@
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+<h3>Delete Customer</h3>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+Are you sure you want to delete
+
+<strong>{{ object.first_name }} {{ object.last_name }}</strong>?
+
+</p>
+
+<form method="post">
+
+{% csrf_token %}
+
+<button class="btn btn-danger">
+
+Delete
+
+</button>
+
+<a href="{% url 'banking:customer-list' %}"
+
+class="btn btn-secondary">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>

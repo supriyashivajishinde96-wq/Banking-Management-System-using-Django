@@ -1,0 +1,239 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<style>
+
+.profile-container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.profile-card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+
+.profile-image {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid white;
+}
+
+
+.default-image {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:white;
+    color:#667eea;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+    font-weight:bold;
+}
+
+
+.username {
+    font-size:32px;
+    font-weight:700;
+}
+
+
+.email {
+    opacity:0.9;
+}
+
+
+.info-card {
+    background:white;
+    margin-top:30px;
+    padding:25px;
+    border-radius:15px;
+    color:#333;
+}
+
+
+.info-row {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+
+.badge-role {
+    background:#667eea;
+    color:white;
+    padding:6px 15px;
+    border-radius:20px;
+}
+
+
+.badge-success {
+    background:#28a745;
+    color:white;
+    padding:6px 15px;
+    border-radius:20px;
+}
+
+
+.badge-danger {
+    background:#dc3545;
+    color:white;
+    padding:6px 15px;
+    border-radius:20px;
+}
+
+
+</style>
+
+
+<div class="profile-container">
+
+
+<div class="profile-card">
+
+
+<div class="profile-header">
+
+
+{% if profile.profile_image %}
+
+<img src="{{ profile.profile_image.url }}"
+class="profile-image">
+
+{% else %}
+
+<div class="default-image">
+{{ user.username|first|upper }}
+</div>
+
+{% endif %}
+
+
+
+<div>
+
+<h2 class="username">
+{{ user.username }}
+</h2>
+
+<p class="email">
+{{ user.email }}
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<div class="info-card">
+
+
+<h3>Account Information</h3>
+
+
+<div class="info-row">
+
+<strong>Role</strong>
+
+<span class="badge-role">
+{{ profile.get_role_display }}
+</span>
+
+</div>
+
+
+
+<div class="info-row">
+
+<strong>Email Verification</strong>
+
+
+{% if profile.email_verified %}
+
+<span class="badge-success">
+Verified
+</span>
+
+{% else %}
+
+<span class="badge-danger">
+Not Verified
+</span>
+
+{% endif %}
+
+
+</div>
+
+
+
+<div class="info-row">
+
+<strong>Phone</strong>
+
+<span>
+{{ profile.phone|default:"Not Added" }}
+</span>
+
+</div>
+
+
+
+
+<div class="info-row">
+
+<strong>Address</strong>
+
+<span>
+{{ profile.address|default:"Not Added" }}
+</span>
+
+</div>
+
+
+
+
+<div class="info-row">
+
+<strong>Joined Date</strong>
+
+<span>
+{{ user.date_joined|date:"d M Y, H:i" }}
+</span>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+{% endblock %}

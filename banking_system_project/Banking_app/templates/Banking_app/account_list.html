@@ -1,0 +1,283 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<div class="d-flex justify-content-between align-items-center">
+
+<h3>Account Management</h3>
+
+<a href="{% url 'banking:account-add' %}" class="btn btn-light">
+
+<i class="bi bi-plus-circle"></i> Create Account
+
+</a>
+
+</div>
+
+</div>
+
+<div class="card-body">
+
+<!-- Search -->
+
+<form method="GET" class="row mb-3">
+
+<div class="col-md-10">
+
+<input type="text"
+       class="form-control"
+       name="search"
+       placeholder="Search Account Number or Customer Name"
+       value="{{ request.GET.search }}">
+
+</div>
+
+<div class="col-md-2">
+
+<button class="btn btn-success w-100">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Photo</th>
+
+<th>Account No.</th>
+
+<th>Customer</th>
+
+<th>Type</th>
+
+<th>Balance</th>
+
+<th>Status</th>
+
+<th>Created</th>
+
+<th width="280">Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for account in accounts %}
+
+<tr>
+
+<td>
+
+{% if account.customer.photo %}
+
+<img src="{{ account.customer.photo.url }}"
+     width="60"
+     height="60"
+     class="rounded-circle border">
+
+{% else %}
+
+<img src="https://via.placeholder.com/60"
+     class="rounded-circle">
+
+{% endif %}
+
+</td>
+
+<td>
+
+<b>{{ account.account_number }}</b>
+
+</td>
+
+<td>
+
+{{ account.customer.first_name }}
+
+{{ account.customer.last_name }}
+
+</td>
+
+<td>
+
+{{ account.account_type }}
+
+</td>
+
+<td>
+
+₹ {{ account.balance }}
+
+</td>
+
+<td>
+
+{% if account.is_active %}
+
+<span class="badge bg-success">
+
+Active
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Inactive
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{{ account.created_at|date:"d M Y" }}
+
+</td>
+
+<td>
+
+<a href="{% url 'banking:account-detail' account.pk %}"
+class="btn btn-info btn-sm">
+
+View
+
+</a>
+
+<a href="{% url 'banking:account-edit' account.pk %}"
+class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a href="{% url 'banking:account-delete' account.pk %}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="8" class="text-center">
+
+No Accounts Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<!-- Pagination -->
+
+{% if is_paginated %}
+
+<nav>
+
+<ul class="pagination justify-content-center">
+
+{% if page_obj.has_previous %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ page_obj.previous_page_number }}&search={{ request.GET.search }}">
+
+Previous
+
+</a>
+
+</li>
+
+{% endif %}
+
+{% for num in paginator.page_range %}
+
+{% if page_obj.number == num %}
+
+<li class="page-item active">
+
+<span class="page-link">
+
+{{ num }}
+
+</span>
+
+</li>
+
+{% else %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ num }}&search={{ request.GET.search }}">
+
+{{ num }}
+
+</a>
+
+</li>
+
+{% endif %}
+
+{% endfor %}
+
+{% if page_obj.has_next %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ page_obj.next_page_number }}&search={{ request.GET.search }}">
+
+Next
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

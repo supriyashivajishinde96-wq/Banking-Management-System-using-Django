@@ -1,0 +1,231 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="d-flex justify-content-between mb-3">
+
+<h2>Loan Management</h2>
+
+<a href="{% url 'banking:loan-add' %}" class="btn btn-success">
+
+Apply Loan
+
+</a>
+
+</div>
+
+<form method="GET" class="row mb-3">
+
+<div class="col-md-10">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search Customer or Account Number"
+value="{{ request.GET.search }}">
+
+</div>
+
+<div class="col-md-2">
+
+<button class="btn btn-primary w-100">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>ID</th>
+
+<th>Customer</th>
+
+<th>Account</th>
+
+<th>Loan Type</th>
+
+<th>Amount</th>
+
+<th>Interest</th>
+
+<th>EMI</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for loan in loans %}
+
+<tr>
+
+<td>{{ loan.id }}</td>
+
+<td>{{ loan.customer }}</td>
+
+<td>{{ loan.account.account_number }}</td>
+
+<td>{{ loan.loan_type }}</td>
+
+<td>₹ {{ loan.amount }}</td>
+
+<td>{{ loan.interest_rate }}%</td>
+
+<td>₹ {{ loan.emi }}</td>
+
+<td>
+
+{% if loan.status == "Approved" %}
+
+<span class="badge bg-success">
+
+Approved
+
+</span>
+
+{% elif loan.status == "Rejected" %}
+
+<span class="badge bg-danger">
+
+Rejected
+
+</span>
+
+{% elif loan.status == "Closed" %}
+
+<span class="badge bg-secondary">
+
+Closed
+
+</span>
+
+{% else %}
+
+<span class="badge bg-warning">
+
+Pending
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="{% url 'banking:loan-detail' loan.pk %}" class="btn btn-info btn-sm">
+
+View
+
+</a>
+
+<a href="{% url 'banking:loan-edit' loan.pk %}" class="btn btn-warning btn-sm">
+
+Edit
+
+</a>
+
+<a href="{% url 'banking:loan-delete' loan.pk %}" class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="9" class="text-center">
+
+No Loan Records
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% if is_paginated %}
+
+<nav>
+
+<ul class="pagination justify-content-center">
+
+{% if page_obj.has_previous %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ page_obj.previous_page_number }}">
+
+Previous
+
+</a>
+
+</li>
+
+{% endif %}
+
+{% for page in paginator.page_range %}
+
+<li class="page-item {% if page_obj.number == page %}active{% endif %}">
+
+<a class="page-link"
+href="?page={{ page }}">
+
+{{ page }}
+
+</a>
+
+</li>
+
+{% endfor %}
+
+{% if page_obj.has_next %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ page_obj.next_page_number }}">
+
+Next
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

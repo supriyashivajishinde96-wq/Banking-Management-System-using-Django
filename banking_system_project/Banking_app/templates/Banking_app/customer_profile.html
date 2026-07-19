@@ -1,0 +1,194 @@
+{% extends 'Banking_app/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<div class="d-flex justify-content-between">
+
+<h3>Customer Profile</h3>
+
+<a href="{% url 'banking:customer-list' %}" class="btn btn-light">
+
+Back
+
+</a>
+
+</div>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<!-- Customer Photo -->
+
+<div class="col-md-4 text-center">
+
+{% if customer.photo %}
+
+<img src="{{ customer.photo.url }}"
+     class="img-fluid rounded-circle border shadow"
+     width="250"
+     height="250">
+
+{% else %}
+
+<img src="https://via.placeholder.com/250"
+     class="img-fluid rounded-circle border">
+
+{% endif %}
+
+<br><br>
+
+{% if customer.kyc_verified %}
+
+<span class="badge bg-success fs-6">
+
+KYC Verified
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger fs-6">
+
+KYC Pending
+
+</span>
+
+{% endif %}
+
+</div>
+
+<!-- Customer Information -->
+
+<div class="col-md-8">
+
+<table class="table table-bordered">
+
+<tr>
+
+<th width="35%">First Name</th>
+
+<td>{{ customer.first_name }}</td>
+
+</tr>
+
+<tr>
+
+<th>Last Name</th>
+
+<td>{{ customer.last_name }}</td>
+
+</tr>
+
+<tr>
+
+<th>Email</th>
+
+<td>{{ customer.email }}</td>
+
+</tr>
+
+<tr>
+
+<th>Phone</th>
+
+<td>{{ customer.phone }}</td>
+
+</tr>
+
+<tr>
+
+<th>Gender</th>
+
+<td>{{ customer.gender }}</td>
+
+</tr>
+
+<tr>
+
+<th>Date of Birth</th>
+
+<td>{{ customer.dob }}</td>
+
+</tr>
+
+<tr>
+
+<th>Aadhaar Number</th>
+
+<td>{{ customer.aadhaar_number }}</td>
+
+</tr>
+
+<tr>
+
+<th>PAN Number</th>
+
+<td>{{ customer.pan_number }}</td>
+
+</tr>
+
+<tr>
+
+<th>Address</th>
+
+<td>{{ customer.address }}</td>
+
+</tr>
+
+<tr>
+
+<th>Created Date</th>
+
+<td>{{ customer.created_at }}</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+
+<a href="{% url 'banking:customer-edit' customer.pk %}"
+class="btn btn-warning">
+
+Edit Customer
+
+</a>
+
+<a href="{% url 'banking:customer-delete' customer.pk %}"
+class="btn btn-danger">
+
+Delete Customer
+
+</a>
+
+<a href="{% url 'banking:account-add' %}?customer={{ customer.id }}"
+class="btn btn-success">
+
+Create Bank Account
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
